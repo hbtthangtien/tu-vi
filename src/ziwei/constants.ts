@@ -105,8 +105,9 @@ export const TIANMA_TABLE: Record<number, number> = {
   7: 5,   // 未年 → 巳
 };
 
-// 主星亮度表 [branch]: 主星亮度映射
-// 庙(bright) 旺(bright) 利(normal) 平(normal) 不利(dim) 陷(dim)
+// 主星亮度表 [branch]: 主星亮度映射（全14颗主星）
+// 庙(bright) 旺(bright) 得(normal) 平(normal) 陷(dim)
+// 数据来源：《紫微斗数新编》云淡太次郎 五级庙旺得平陷表 → 三级简化
 export const STAR_BRIGHTNESS: Record<string, Record<number, string>> = {
   '紫微': { 2:   'bright', 5: 'bright', 8: 'bright', 11: 'bright',
             1: 'normal', 4: 'normal', 7: 'bright', 10: 'normal',
@@ -126,6 +127,31 @@ export const STAR_BRIGHTNESS: Record<string, Record<number, string>> = {
   '廉贞': { 2: 'bright', 5: 'bright', 8: 'bright', 11: 'bright',
             0: 'normal', 3: 'normal', 6: 'normal', 9: 'normal',
             1: 'dim', 4: 'dim', 7: 'dim', 10: 'dim' },
+  // ─── 以下 8 颗南斗 & 中天主星，补齐全 14 主星（新增 v2.1）──────
+  '天府': { 0: 'bright', 2: 'bright', 6: 'bright', 8: 'bright',
+            4: 'bright', 10: 'bright', 5: 'normal', 11: 'normal',
+            1: 'normal', 3: 'normal', 7: 'normal', 9: 'normal' },
+  '太阴': { 0: 'bright', 8: 'bright', 9: 'bright', 10: 'bright', 11: 'bright',
+            1: 'normal', 7: 'normal',
+            2: 'dim', 3: 'dim', 4: 'dim', 5: 'dim', 6: 'dim' },
+  '贪狼': { 1: 'bright', 4: 'bright', 7: 'bright', 10: 'bright',
+            2: 'normal', 8: 'normal',
+            0: 'dim', 3: 'dim', 5: 'dim', 6: 'dim', 9: 'dim', 11: 'dim' },
+  '巨门': { 0: 'bright', 2: 'bright', 3: 'bright', 6: 'bright', 9: 'bright',
+            8: 'normal', 11: 'normal',
+            1: 'dim', 4: 'dim', 5: 'dim', 7: 'dim', 10: 'dim' },
+  '天相': { 2: 'bright', 4: 'bright', 6: 'bright', 8: 'bright', 10: 'bright',
+            0: 'normal', 1: 'normal', 5: 'normal', 7: 'normal', 11: 'normal',
+            3: 'dim', 9: 'dim' },
+  '天梁': { 0: 'bright', 2: 'bright', 3: 'bright', 4: 'bright', 6: 'bright', 8: 'bright', 10: 'bright',
+            1: 'normal', 7: 'normal',
+            5: 'dim', 9: 'dim', 11: 'dim' },
+  '七杀': { 0: 'bright', 2: 'bright', 5: 'bright', 6: 'bright', 8: 'bright', 11: 'bright',
+            1: 'normal', 7: 'normal',
+            3: 'dim', 4: 'dim', 9: 'dim', 10: 'dim' },
+  '破军': { 0: 'bright', 1: 'bright', 6: 'bright', 7: 'bright',
+            4: 'normal', 10: 'normal',
+            2: 'dim', 3: 'dim', 5: 'dim', 8: 'dim', 9: 'dim', 11: 'dim' },
 };
 
 // 主星描述（倪海夏体系）

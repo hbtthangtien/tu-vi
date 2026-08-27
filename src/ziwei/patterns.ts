@@ -416,14 +416,16 @@ function detectRiYueTongGong(chart: ZiweiChart, patterns: Pattern[]) {
   const required = [`太阳太阴同入${BRANCH_NAMES[sun.branch]}宫`];
   const bonus: string[] = [];
   const breaking: string[] = [];
-  if (sun.branch === 7) bonus.push('未宫日月同辉（古书云未宫日月双美）');
+  // 丑宫为夜，太阴庙旺+太阳潜辉，阴主内实；未宫为昼，但太阳已偏西减力
+  // 传统论法：丑宫日月并明（阴旺阳伏）优于未宫（阳衰阴弱）
+  if (sun.branch === 1) bonus.push('丑宫日月并明（夜间太阴庙旺，阴主内实，格局稳固）');
   if (sanFangAllStars(chart).has('文昌') && sanFangAllStars(chart).has('文曲')) bonus.push('昌曲会照');
   if (hasShaInPalace(sun, SHA_HARD)) breaking.push('日月宫煞星同坐');
 
   patterns.push({
     name: '日月同宫',
     level: breaking.length ? 'good' : (inMing ? 'excellent' : 'good'),
-    description: `太阳太阴于${BRANCH_NAMES[sun.branch]}宫同宫，阴阳平衡，文武兼备。主异性缘佳、事业顺遂、名声远播。${sun.branch === 7 ? '未宫日月双美尤佳。' : '丑宫日月同宫力量较平。'}`,
+    description: `太阳太阴于${BRANCH_NAMES[sun.branch]}宫同宫，阴阳平衡，文武兼备。主异性缘佳、事业顺遂、名声远播。${sun.branch === 1 ? '丑宫日月并明，太阴庙旺主内实，格局稳固。' : '未宫太阳偏西，日月皆减力。'}`,
     palaces: [sun.name],
     conditions: { required, bonus, breaking },
     source: '《紫微斗数全书》',
@@ -509,17 +511,21 @@ function detectShiZhongYinYu(chart: ZiweiChart, ming: Palace, patterns: Pattern[
   });
 }
 
-/** 明珠出海：命宫在未空宫，对宫丑宫为太阳太阴 */
+/** 明珠出海：命宫在丑或未空宫，对宫为太阳太阴同度 */
 function detectMingZhuChuHai(chart: ZiweiChart, ming: Palace, patterns: Pattern[]) {
-  if (ming.branch !== 7) return;   // 命在未
+  // 传统只论命未，但部分古书也承认命丑（对宫未有日月）
+  if (ming.branch !== 7 && ming.branch !== 1) return;   // 命在丑(1) 或 未(7)
   if (getMajorStarNames(ming).length > 0) return;   // 命宫为空宫
   const dui = getDuiGong(chart, ming.branch);
   if (!dui) return;
   if (!hasStar(dui, '太阳') || !hasStar(dui, '太阴')) return;
 
-  const required = ['命宫在未为空宫', '对宫丑宫为太阳太阴同度'];
+  const posName = ming.branch === 7 ? '未' : '丑';
+  const duiPosName = ming.branch === 7 ? '丑' : '未';
+  const required = [`命宫在${posName}为空宫`, `对宫${duiPosName}宫为太阳太阴同度`];
   const bonus: string[] = [];
   const breaking: string[] = [];
+  if (ming.branch === 7) bonus.push('命未对丑（正统明珠出海格）');
   if (sanFangAllStars(chart).has('文昌') || sanFangAllStars(chart).has('文曲')) bonus.push('再会昌曲');
   if (sanFangAllStars(chart).has('左辅') || sanFangAllStars(chart).has('右弼')) bonus.push('辅弼相助');
   if (sanFangShaCount(chart, SHA_HARD) >= 2) breaking.push('煞星会照（珠光黯淡）');
@@ -527,7 +533,7 @@ function detectMingZhuChuHai(chart: ZiweiChart, ming: Palace, patterns: Pattern[
   patterns.push({
     name: '明珠出海',
     level: breaking.length ? 'good' : 'excellent',
-    description: '命未空宫，对宫丑宫日月同辉拱照，号"明珠出海"。主出生平凡、后天努力出头，宜远赴他乡、学术研究或大公司高位，主大富大贵。',
+    description: `命${posName}空宫，对宫${duiPosName}宫日月同辉拱照，号"明珠出海"。主出生平凡、后天努力出头，宜远赴他乡、学术研究或大公司高位，主大富大贵。${ming.branch === 1 ? '（命丑版，力量略减于命未正格。）' : ''}`,
     palaces: ['命宫', dui.name],
     conditions: { required, bonus, breaking },
     source: '《紫微斗数全集·明珠出海》',
